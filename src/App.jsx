@@ -33,7 +33,6 @@ function useTypingEffect(strings, speed = 60, pause = 1800) {
 
   return display;
 }
-
 const skills = [
   { name: "Python", level: 85, color: "#3b82f6" },
   { name: "JavaScript", level: 80, color: "#f59e0b" },
@@ -97,9 +96,7 @@ const timeline = [
     desc: "3rd Year CS student. Coursework: DSA, Web Dev, DBMS, Python. Actively building projects and contributing to open source.",
     color: "#a855f7",
   },
-];
-
-function SkillBar({ name, level, color, delay }) {
+];function SkillBar({ name, level, color, delay }) {
   const [animated, setAnimated] = useState(false);
   const ref = useRef();
 
@@ -161,7 +158,6 @@ function CertificateCard() {
         transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
         transition: "transform 0.7s cubic-bezier(0.4,0,0.2,1)",
       }}>
-        {/* Front */}
         <div style={{
           position: "absolute", inset: 0, backfaceVisibility: "hidden",
           background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)",
@@ -174,18 +170,6 @@ function CertificateCard() {
           justifyContent: "center",
           boxShadow: "0 0 40px rgba(239,68,68,0.15), inset 0 0 60px rgba(239,68,68,0.03)",
         }}>
-          {/* Decorative corner lines */}
-          {["top-left","top-right","bottom-left","bottom-right"].map((pos) => (
-            <div key={pos} style={{
-              position: "absolute",
-              width: "24px", height: "24px",
-              ...(pos.includes("top") ? { top: "12px" } : { bottom: "12px" }),
-              ...(pos.includes("left") ? { left: "12px", borderLeft: "2px solid #ef444488", borderTop: "2px solid #ef444488" }
-                : { right: "12px", borderRight: "2px solid #ef444488", borderTop: "2px solid #ef444488",
-                    ...(pos.includes("bottom") ? { borderTop: "none", borderBottom: "2px solid #ef444488" } : {}) }),
-            }} />
-          ))}
-
           <div style={{
             fontSize: "11px", letterSpacing: "4px", color: "#ef4444", marginBottom: "16px",
             fontFamily: "'JetBrains Mono', monospace", textTransform: "uppercase",
@@ -229,8 +213,6 @@ function CertificateCard() {
             tap to flip ↺
           </div>
         </div>
-
-        {/* Back */}
         <div style={{
           position: "absolute", inset: 0, backfaceVisibility: "hidden",
           transform: "rotateY(180deg)",
@@ -269,10 +251,7 @@ function CertificateCard() {
         </div>
       </div>
     </div>
-  );
-}
-
-function Nav({ active, setActive }) {
+  );function Nav({ active, setActive }) {
   const links = ["home", "about", "experience", "projects", "skills", "contact"];
   return (
     <nav style={{
@@ -318,9 +297,7 @@ function Nav({ active, setActive }) {
       </div>
     </nav>
   );
-}
-
-export default function Portfolio() {
+}export default function Portfolio() {
   const typed = useTypingEffect(TYPING_STRINGS);
   const [active, setActive] = useState("home");
   const [termLines, setTermLines] = useState([]);
@@ -385,9 +362,7 @@ export default function Portfolio() {
         background: "linear-gradient(90deg, #3b82f6, transparent)",
       }} />
     </div>
-  );
-
-  return (
+  );return (
     <div style={{
       background: "#020617",
       minHeight: "100vh",
@@ -404,18 +379,14 @@ export default function Portfolio() {
         @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 20px rgba(59,130,246,0.3); } 50% { box-shadow: 0 0 40px rgba(59,130,246,0.6); } }
-        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
         .card-hover { transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
         .card-hover:hover { transform: translateY(-4px); }
       `}</style>
 
-      {/* Scanline overlay */}
       <div style={{
         position: "fixed", inset: 0, pointerEvents: "none", zIndex: 50,
         background: "repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 2px)",
       }} />
-
-      {/* Grid background */}
       <div style={{
         position: "fixed", inset: 0, pointerEvents: "none",
         backgroundImage: "linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px)",
@@ -424,7 +395,6 @@ export default function Portfolio() {
 
       <Nav active={active} setActive={setActive} />
 
-      {/* HERO */}
       {section("home", (
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", minHeight: "90vh" }}>
           <div style={{ animation: "fadeUp 0.8s ease forwards", opacity: 0, animationDelay: "0.1s" }}>
@@ -442,7 +412,6 @@ export default function Portfolio() {
               ● AVAILABLE FOR GSOC 2026 & INTERNSHIPS
             </div>
           </div>
-
           <div style={{ animation: "fadeUp 0.8s ease forwards", opacity: 0, animationDelay: "0.25s" }}>
             <h1 style={{
               fontFamily: "'Playfair Display', serif",
@@ -459,7 +428,6 @@ export default function Portfolio() {
               }}>Hasan</span>
             </h1>
           </div>
-
           <div style={{ animation: "fadeUp 0.8s ease forwards", opacity: 0, animationDelay: "0.4s" }}>
             <div style={{
               fontFamily: "'JetBrains Mono', monospace",
@@ -472,7 +440,6 @@ export default function Portfolio() {
               <span style={{ animation: "blink 1s infinite", color: "#3b82f6" }}>▋</span>
             </div>
           </div>
-
           <div style={{ animation: "fadeUp 0.8s ease forwards", opacity: 0, animationDelay: "0.55s" }}>
             <p style={{
               color: "#64748b", fontSize: "16px", lineHeight: "1.7",
@@ -481,7 +448,6 @@ export default function Portfolio() {
               B.Tech CS student at AKTU · Building full-stack web applications · Contributing to open source · Exploring cybersecurity.
             </p>
           </div>
-
           <div style={{
             animation: "fadeUp 0.8s ease forwards", opacity: 0, animationDelay: "0.7s",
             display: "flex", gap: "12px", marginTop: "36px", flexWrap: "wrap",
@@ -503,4 +469,311 @@ export default function Portfolio() {
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: "13px",
                   fontWeight: "600",
-                  letterSpacing: "1px
+                  letterSpacing: "1px",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                  transition: "all 0.2s",
+                  ...(primary ? {
+                    background: "#3b82f6",
+                    color: "#fff",
+                    border: "1px solid #3b82f6",
+                    animation: "pulse-glow 2s infinite",
+                  } : {
+                    background: "transparent",
+                    color: "#94a3b8",
+                    border: "1px solid rgba(255,255,255,0.1)",
+                  }),
+                }}
+              >{label}</a>
+            ))}
+          </div>
+          <div style={{
+            animation: "fadeUp 0.8s ease forwards", opacity: 0, animationDelay: "0.9s",
+            marginTop: "48px",
+            background: "rgba(15,23,42,0.8)",
+            border: "1px solid rgba(255,255,255,0.07)",
+            borderRadius: "12px",
+            padding: "20px 24px",
+            maxWidth: "580px",
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: "13px",
+          }}>
+            <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
+              {["#ef4444","#f59e0b","#22c55e"].map((c) => (
+                <div key={c} style={{ width: "10px", height: "10px", borderRadius: "50%", background: c }} />
+              ))}
+              <span style={{ marginLeft: "8px", color: "#475569", fontSize: "11px" }}>terminal — hamza@dev</span>
+            </div>
+            {termLines.map((line, i) => (
+              <div key={i} style={{ color: line.color, lineHeight: "1.8", fontSize: "12px" }}>
+                {line.text}
+              </div>
+            ))}
+            {termLines.length < 10 && (
+              <span style={{ animation: "blink 1s infinite", color: "#22c55e" }}>▋</span>
+            )}
+          </div>
+        </div>
+      ), { minHeight: "100vh" })}{section("about", (
+        <>
+          {sectionHeader("01 — ABOUT ME", "Who I Am")}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
+            <div>
+              <p style={{ color: "#94a3b8", lineHeight: "1.8", fontSize: "15px", marginBottom: "20px" }}>
+                I'm a passionate B.Tech Computer Science student at AKTU, Kanpur focused on building full-stack web applications and solving real-world problems through code.
+              </p>
+              <p style={{ color: "#94a3b8", lineHeight: "1.8", fontSize: "15px", marginBottom: "20px" }}>
+                I love working across the stack from designing clean UIs to building robust backends. Currently applying for <span style={{ color: "#3b82f6" }}>Google Summer of Code 2026</span> with Zulip.
+              </p>
+              <p style={{ color: "#94a3b8", lineHeight: "1.8", fontSize: "15px" }}>
+                Participated in <span style={{ color: "#ef4444" }}>HACK IITK 2026</span>, a cybersecurity hackathon at IIT Kanpur, expanding my problem-solving skills under pressure.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {[
+                { label: "Location", value: "Kanpur, UP, India" },
+                { label: "Education", value: "B.Tech CS 3rd Year AKTU" },
+                { label: "Email", value: "hamzahasan4633@gmail.com" },
+                { label: "GitHub", value: "github.com/hamzahasan-dev" },
+                { label: "Timezone", value: "IST (UTC+5:30)" },
+                { label: "Status", value: "Open to Work & GSoC 2026" },
+              ].map(({ label, value }) => (
+                <div key={label} style={{
+                  background: "rgba(15,23,42,0.6)",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  borderRadius: "8px",
+                  padding: "12px 16px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12px", color: "#475569" }}>{label}</span>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12px", color: "#cbd5e1" }}>{value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      ))}
+
+      {section("experience", (
+        <>
+          {sectionHeader("02 — EXPERIENCE", "Timeline")}
+          <div style={{ position: "relative", paddingLeft: "32px" }}>
+            <div style={{
+              position: "absolute", left: "11px", top: 0, bottom: 0,
+              width: "1px", background: "linear-gradient(180deg, #3b82f6, #a855f7, #ef4444)",
+            }} />
+            {timeline.map((item, i) => (
+              <div key={i} className="card-hover" style={{
+                marginBottom: "40px",
+                background: "rgba(15,23,42,0.7)",
+                border: `1px solid ${item.color}33`,
+                borderRadius: "12px",
+                padding: "24px",
+                position: "relative",
+              }}>
+                <div style={{
+                  position: "absolute", left: "-37px", top: "28px",
+                  width: "12px", height: "12px", borderRadius: "50%",
+                  background: item.color,
+                  boxShadow: `0 0 12px ${item.color}`,
+                }} />
+                <div style={{ marginBottom: "8px" }}>
+                  <div style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: "11px", color: item.color, letterSpacing: "2px", marginBottom: "4px",
+                  }}>{item.year}</div>
+                  <div style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontSize: "18px", color: "#f1f5f9", fontWeight: "700",
+                  }}>{item.title}</div>
+                  <div style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: "12px", color: "#64748b", marginTop: "2px",
+                  }}>{item.org}</div>
+                </div>
+                <p style={{ color: "#94a3b8", fontSize: "14px", lineHeight: "1.7" }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: "48px" }}>
+            <div style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: "12px", color: "#ef4444", letterSpacing: "3px", marginBottom: "24px",
+            }}>// CERTIFICATE — CLICK TO FLIP</div>
+            <CertificateCard />
+          </div>
+        </>
+      ))}
+
+      {section("projects", (
+        <>
+          {sectionHeader("03 — PROJECTS", "What I've Built")}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+            {projects.map((p, i) => (
+              <a key={i} href={p.link} target="_blank" rel="noopener noreferrer"
+                className="card-hover"
+                style={{
+                  textDecoration: "none",
+                  display: "block",
+                  background: "rgba(15,23,42,0.8)",
+                  border: `1px solid ${p.color}22`,
+                  borderRadius: "14px",
+                  padding: "24px",
+                  cursor: "pointer",
+                }}>
+                <div style={{ fontSize: "28px", marginBottom: "12px" }}>{p.icon}</div>
+                <div style={{
+                  display: "inline-block",
+                  background: `${p.color}18`,
+                  border: `1px solid ${p.color}44`,
+                  borderRadius: "12px",
+                  padding: "2px 10px",
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: "10px", color: p.color,
+                  letterSpacing: "1px",
+                  marginBottom: "12px",
+                }}>{p.tag}</div>
+                <h3 style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontSize: "17px", color: "#f1f5f9",
+                  fontWeight: "700", marginBottom: "10px", lineHeight: "1.3",
+                }}>{p.title}</h3>
+                <p style={{
+                  color: "#64748b", fontSize: "13px", lineHeight: "1.7", marginBottom: "16px",
+                }}>{p.desc}</p>
+                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                  {p.tech.map((t) => (
+                    <span key={t} style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: "10px", color: "#475569",
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid rgba(255,255,255,0.07)",
+                      borderRadius: "4px",
+                      padding: "2px 8px",
+                    }}>{t}</span>
+                  ))}
+                </div>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}{section("skills", (
+        <>
+          {sectionHeader("04 — SKILLS", "Tech Stack")}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px" }}>
+            <div>
+              <div style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: "11px", color: "#475569", letterSpacing: "2px", marginBottom: "24px",
+              }}>PROFICIENCY</div>
+              {skills.map((s, i) => (
+                <SkillBar key={s.name} {...s} delay={i * 80} />
+              ))}
+            </div>
+            <div>
+              <div style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: "11px", color: "#475569", letterSpacing: "2px", marginBottom: "24px",
+              }}>AREAS</div>
+              {[
+                { title: "Full-Stack Development", icon: "⚡", desc: "React · Node.js · Django · REST APIs", color: "#3b82f6" },
+                { title: "Open Source Contribution", icon: "🔗", desc: "Zulip · GitHub · Code Review", color: "#22c55e" },
+                { title: "Cybersecurity", icon: "🛡️", desc: "HACK IITK 2026 · Security Mindset", color: "#ef4444" },
+                { title: "DSA", icon: "🧠", desc: "Problem Solving · Competitive Coding", color: "#a855f7" },
+              ].map((item) => (
+                <div key={item.title} className="card-hover" style={{
+                  display: "flex", gap: "14px", alignItems: "flex-start",
+                  marginBottom: "16px",
+                  background: "rgba(15,23,42,0.6)",
+                  border: `1px solid ${item.color}22`,
+                  borderRadius: "10px",
+                  padding: "16px",
+                }}>
+                  <span style={{ fontSize: "20px" }}>{item.icon}</span>
+                  <div>
+                    <div style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: "13px", color: "#e2e8f0", marginBottom: "4px",
+                    }}>{item.title}</div>
+                    <div style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: "11px", color: "#475569",
+                    }}>{item.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      ))}
+
+      {section("contact", (
+        <>
+          {sectionHeader("05 — CONTACT", "Let's Connect")}
+          <div style={{
+            background: "rgba(15,23,42,0.8)",
+            border: "1px solid rgba(59,130,246,0.2)",
+            borderRadius: "16px",
+            padding: "48px",
+            textAlign: "center",
+            position: "relative",
+            overflow: "hidden",
+          }}>
+            <div style={{
+              position: "absolute", inset: 0,
+              background: "radial-gradient(ellipse at center, rgba(59,130,246,0.05) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }} />
+            <div style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: "12px", color: "#3b82f6", letterSpacing: "3px", marginBottom: "16px",
+            }}>// OPEN TO OPPORTUNITIES</div>
+            <h3 style={{
+              fontFamily: "'Playfair Display', serif",
+              fontSize: "28px", color: "#f1f5f9", fontWeight: "700", marginBottom: "16px",
+            }}>
+              Available for GSoC 2026, Internships & Collaborations
+            </h3>
+            <p style={{ color: "#64748b", fontSize: "15px", lineHeight: "1.7", marginBottom: "36px", maxWidth: "480px", margin: "0 auto 36px" }}>
+              SDE · Web Development · Backend Engineering · Open Source
+            </p>
+            <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
+              {[
+                { label: "Email", href: "mailto:hamzahasan4633@gmail.com" },
+                { label: "GitHub", href: "https://github.com/hamzahasan-dev" },
+                { label: "LinkedIn", href: "https://linkedin.com/in/hamza-hasan-8bb056394" },
+              ].map(({ label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                  style={{
+                    textDecoration: "none",
+                    display: "inline-block",
+                    padding: "12px 24px",
+                    border: "1px solid rgba(255,255,255,0.1)",
+                    borderRadius: "8px",
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: "13px",
+                    color: "#94a3b8",
+                    background: "rgba(255,255,255,0.03)",
+                  }}
+                >{label}</a>
+              ))}
+            </div>
+          </div>
+        </>
+      ))}
+
+      <footer style={{
+        textAlign: "center",
+        padding: "32px",
+        fontFamily: "'JetBrains Mono', monospace",
+        fontSize: "11px",
+        color: "#334155",
+        borderTop: "1px solid rgba(255,255,255,0.04)",
+      }}>
+        © 2026 Hamza Hasan · Built with React · Deployed on GitHub Pages
+      </footer>
+    </div>
+  );
+}
