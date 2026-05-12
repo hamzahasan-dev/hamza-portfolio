@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/hamza-portfolio/static/css/main.e6c13ad2.css",
+    "main.js": "/hamza-portfolio/static/js/main.362a112e.js",
+    "static/js/453.72425e60.chunk.js": "/hamza-portfolio/static/js/453.72425e60.chunk.js",
+    "index.html": "/hamza-portfolio/index.html",
+    "main.e6c13ad2.css.map": "/hamza-portfolio/static/css/main.e6c13ad2.css.map",
+    "main.362a112e.js.map": "/hamza-portfolio/static/js/main.362a112e.js.map",
+    "453.72425e60.chunk.js.map": "/hamza-portfolio/static/js/453.72425e60.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.362a112e.js"
+  ]
+}
